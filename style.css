@@ -1,0 +1,531 @@
+:root {
+    --pink: #f14e95;
+    --pink-dark: #d43f81;
+    --bg: #0a0a0a;
+    --shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-size: 1.2rem;
+    font-family: 'Work Sans', sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* KUNCI SCROLL */
+body.lock-scroll {
+    overflow: hidden !important;
+    height: 100vh;
+}
+
+/* HERO SECTION - Diperbaiki agar konten di tengah */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(img/bg3.jpg);
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+.hero h1, .hero h4, .hero p {
+    text-shadow: var(--shadow);
+}
+
+.hero h1 {
+    font-family: 'Sacramento', cursive !important;
+    font-size: 5rem;
+    color: var(--pink) !important;
+}
+
+.hero h4, .hero p {
+    color: #555;
+}
+
+/* NAVBAR */
+.mynavbar {
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+.mynavbar .navbar-brand {
+    font-family: 'Sacramento', cursive !important;
+    font-size: 3.2rem;
+    color: var(--pink) !important;
+}
+
+/* HOME SECTION */
+.home {
+    background-image: url(img/bg3.jpg);
+    background-size: cover;
+    margin-top: -6rem;
+    padding-top: 15rem;
+    padding-bottom: 5rem;
+}
+
+.home h2 {
+    color: var(--pink) !important;
+    font-family: 'Sacramento', cursive !important;
+    font-size: 5rem;
+}
+
+/* =========================
+   COUNTDOWN IMPROVEMENT
+========================= */
+.simply-countdown {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.simply-countdown .simply-section {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--pink);
+    border-radius: 22px;
+    min-width: 95px;
+    padding: 18px 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    backdrop-filter: blur(4px);
+    transition: 0.3s ease;
+}
+
+.simply-countdown .simply-section:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+/* ANGKA */
+.simply-countdown .simply-amount {
+    font-family: 'Great vibes', cursive !important;
+    font-size: 3.2rem;
+    color: var(--pink);
+    line-height: 1;
+}
+
+/* LABEL (Hari, Jam, dll) */
+.simply-countdown .simply-word {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* TOMBOL */
+.btn-copy, .btn-undangan {
+    background-color: var(--pink) !important;
+    color: white !important;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-copy:hover, .btn-undangan:hover {
+    background-color: var(--pink-dark) !important;
+    transform: scale(1.05);
+}
+
+/* GIFT CARD */
+.gift-card {
+    border: 2px solid var(--pink);
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.bank-number {
+    color: var(--pink);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+    html { font-size: 65%; }
+    .home .couple .col-8, .home .couple .col-4 {
+        width: 100% !important;
+        text-align: center !important;
+    }
+    .home .couple img {
+        width: 150px !important;
+        margin: 15px auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero h1 {
+        font-size: 4.5rem;
+    }
+}
+
+
+@media (max-width: 576px) {
+    .simply-countdown {
+        gap: 10px;               /* jarak lebih rapat */
+    }
+
+    .simply-countdown .simply-section {
+        width: 62px;            /* kotak DIPERKECIL */
+        padding: 10px 8px;
+        border-radius: 16px;
+    }
+
+    .simply-countdown .simply-amount {
+        font-size: 2.2rem;      /* angka diperkecil */
+    }
+
+    .simply-countdown .simply-word {
+        font-size: 0.7rem;     /* teks Hari/Jam lebih kecil */
+        letter-spacing: 0.8px;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .navbar-nav .nav-item {
+        margin: 8px 0;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 1.1rem;
+        font-weight: 500;
+        padding: 12px 0;
+    }
+}
+
+#info h2 {
+    font-family: 'Sacramento', cursive !important;
+    color: var(--pink) !important;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+/* NAMA MEMPELAI */
+.couple h3 {
+    font-family: 'Sacramento', cursive !important;
+    color: var(--pink) !important;
+    font-size: 3.5rem;
+    font-weight: 400;
+}
+
+/* BACKGROUND IMAGE INFO */
+.info {
+    background-image: url("img/bg3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =========================
+   GALLERY SECTION
+========================= */
+.gallery-section {
+    background-image: url("img/bg3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.gallery-header h2 {
+    font-family: 'Sacramento', cursive !important;
+    font-size: 4rem;
+    color: var(--pink);
+}
+
+.gallery-header p {
+    color: #555;
+    font-weight: 400;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.gallery-item img {
+    transition: 0.4s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.08);
+}
+
+/* =========================
+   GIFT SECTION
+========================= */
+.gift-section {
+    background-image: url("img/bg3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.gift-section h2 {
+    font-family: 'Sacramento', cursive !important;
+    font-size: 4rem;
+    color: var(--pink);
+}
+
+.gift-desc {
+    color: #555;
+    font-weight: 400;
+}
+
+.gift-note {
+    color: var(--pink-dark);
+    font-weight: 500;
+}
+
+/* GIFT CARD ENHANCEMENT */
+.gift-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    border: 2px solid var(--pink);
+}
+
+.bank-name {
+    color: #444;
+    font-weight: 500;
+}
+
+/* =========================
+   LOGO DANA – ENLARGE
+========================= */
+.bank-logo {
+    max-height: 65px !important;   /* dari 40px → 65px */
+    width: auto;
+    object-fit: contain;
+}
+
+/* =========================
+   LOCK SCROLL HERO (MOBILE & TABLET)
+========================= */
+@media (max-width: 992px) {
+    body.lock-scroll {
+        overflow: hidden;
+        height: 100vh;
+    }
+
+    body.lock-scroll .hero {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+    }
+}
+
+html, body {
+    touch-action: manipulation;
+    overscroll-behavior: contain;
+}
+
+/* =========================
+   RSVP SECTION
+========================= */
+.rsvp-section {
+    background-image: url("img/bg3.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.rsvp-section h2 {
+    font-family: 'Sacramento', cursive !important;
+    font-size: 4rem;
+    color: var(--pink);
+}
+
+.rsvp-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    border: 2px solid var(--pink);
+}
+
+.rsvp-card .form-control {
+    border-radius: 15px;
+    padding: 12px;
+}
+
+.rsvp-card .form-control:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 0.2rem rgba(241, 78, 149, 0.25);
+}
+
+/* =========================
+   TIMELINE SECTION
+========================= */
+.timeline-section {
+    background-image: url("img/bg3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.timeline-section h2 {
+    font-family: 'Sacramento', cursive !important;
+    font-size: 4rem;
+    color: var(--pink);
+}
+
+.timeline-section p {
+    color: #555;
+    font-weight: 400;
+}
+
+/* TIMELINE CONTAINER */
+.timeline {
+    position: relative;
+    max-width: 700px;
+    margin: auto;
+    padding-left: 20px;
+}
+
+/* GARIS VERTIKAL */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(
+        to bottom,
+        var(--pink),
+        var(--pink-dark)
+    );
+    border-radius: 10px;
+}
+
+/* ITEM */
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 50px;
+}
+
+/* DOT */
+.timeline-dot {
+    position: absolute;
+    left: 13px;
+    top: 5px;
+    width: 25px;
+    height: 25px;
+    background: var(--pink);
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 4px rgba(241, 78, 149, 0.25);
+}
+
+/* CONTENT CARD */
+.timeline-content {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 18px 22px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-4px);
+}
+
+/* TITLE */
+.timeline-content h4 {
+    margin-bottom: 5px;
+    color: var(--pink);
+    font-weight: 600;
+}
+
+/* JAM */
+.timeline-content span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pink-dark);
+}
+
+/* DESKRIPSI */
+.timeline-content p {
+    margin-top: 6px;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .timeline {
+        padding-left: 10px;
+    }
+
+    .timeline::before {
+        left: 15px;
+    }
+
+    .timeline-dot {
+        left: 3px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .timeline-item {
+        padding-left: 40px;
+    }
+}
+
+/* =========================
+   TIMELINE ANIMATION
+========================= */
+.timeline-item {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: all 0.8s ease;
+}
+
+.timeline-item.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================
+   GLOBAL SECTION ANIMATION
+========================= */
+.animate {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.9s ease;
+}
+
+.animate.show {
+    opacity: 1;
+    transform: translateY(0);
+}
